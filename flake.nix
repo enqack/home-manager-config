@@ -8,7 +8,7 @@
 
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     determinate.inputs.nixpkgs.follows = "nixpkgs";
-    
+
     home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -31,7 +31,7 @@
     dsearch.inputs.nixpkgs.follows = "nixpkgs";
 
     dfiles.url = "github:duxlabs-dev/dux-files";
-    dfiles.inputs.nixpkgs.follows = "nixpkgs";    
+    dfiles.inputs.nixpkgs.follows = "nixpkgs";
 
     awelauncher.url = "github:enqack/awelauncher";
     awelauncher.inputs.nixpkgs.follows = "nixpkgs";

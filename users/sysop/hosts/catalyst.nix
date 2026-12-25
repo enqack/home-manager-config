@@ -1,4 +1,9 @@
-{ pkgs, config, inputs, ... }:
+{
+  pkgs,
+  config,
+  inputs,
+  ...
+}:
 let
   wrapJetBrains = import ../../../pkgs/wrap-jetbrains { inherit pkgs; };
 in
@@ -9,7 +14,7 @@ in
     ../../../git-config.nix
 
     inputs.cognosis.homeManagerModules.default
-    inputs.analytica.homeManagerModules.default  
+    inputs.analytica.homeManagerModules.default
   ];
 
   stylix = {
@@ -64,7 +69,7 @@ in
     unstable.antigravity-ide-fhs
 
     unstable.claude-code
-    claude-monitor    
+    claude-monitor
 
     typos-lsp
     inputs.claude-desktop.packages.x86_64-linux.claude-desktop-fhs
@@ -116,22 +121,22 @@ in
     hugo
     inkscape
     jetbrains-toolbox
-    (wrapJetBrains unstable.jetbrains.idea)
-    (wrapJetBrains unstable.jetbrains.clion)
-    (wrapJetBrains jetbrains.dataspell)
-    (wrapJetBrains jetbrains.datagrip)
-    (wrapJetBrains unstable.jetbrains.goland)
-    (wrapJetBrains unstable.jetbrains.pycharm)
-    (wrapJetBrains jetbrains.rider)
-    (wrapJetBrains jetbrains.rust-rover)
-    (wrapJetBrains jetbrains.webstorm)
+    #(wrapJetBrains unstable.jetbrains.idea)
+    #(wrapJetBrains unstable.jetbrains.clion)
+    #(wrapJetBrains jetbrains.dataspell)
+    #(wrapJetBrains jetbrains.datagrip)
+    #(wrapJetBrains unstable.jetbrains.goland)
+    #(wrapJetBrains unstable.jetbrains.pycharm)
+    #(wrapJetBrains jetbrains.rider)
+    #(wrapJetBrains jetbrains.rust-rover)
+    #(wrapJetBrains jetbrains.webstorm)
     libgtop
     obsidian
     pear-desktop
     streamdeck-ui
     rsstail
     russ
-    zscroll
+    # zscroll
     tytools
   ];
 
@@ -146,7 +151,7 @@ in
     enable = true;
     acceleration = "cuda";
   };
-  
+
   services.cognosis = {
     enable = true;
 
@@ -164,7 +169,7 @@ in
   programs.analytics-mcp = {
     enable = true;
   };
-  
+
   home.file.".config/zsh/.zshrc" = {
     text = ''
       eval "$(hugo completion zsh)"
@@ -224,21 +229,21 @@ in
   modules.applications.niri = {
     enable = true;
     outputs = {
-      "DP-2" = {
+      "HDMI-A-1" = {
         mode = {
           height = 1440;
           width = 3440;
-          refresh = 99.998;
+          refresh = 59.999;
         };
         focus-at-startup = false;
         position.x = 0;
         position.y = 0;
       };
-      "HDMI-A-2" = {
+      "DP-1" = {
         mode = {
           height = 1440;
           width = 3440;
-          refresh = 100.002;
+          refresh = 120.000;
         };
         focus-at-startup = true;
         position.x = 0;
@@ -257,7 +262,6 @@ in
 
   modules.applications.paseo = {
     enable = true;
-    
 
     # The daemon runs with a pinned PATH and does not inherit the login
     # shell's, so an agent CLI that is not listed here reports "unavailable"

@@ -107,25 +107,25 @@ in
         monitorrule = cfg.monitorrules;
 
         # No CSD (niri: prefer-no-csd = true)
-        windowrule = [
-          "allow_csd:0,appid:.*"
-          # Unfocused opacity applied globally via unfocused_opacity above;
-          # quickshell floats with fixed size
-          "isfloating:1,width:1500,height:1000,appid:org.quickshell"
-        ];
+        #windowrule = [
+        #  "allow_csd:0,appid:.*"
+        # Unfocused opacity applied globally via unfocused_opacity above;
+        # quickshell floats with fixed size
+        #  "isfloating:1,width:1500,height:1000,appid:org.quickshell"
+        #];
 
         # Tag rules: use scroller on all tags to approximate niri's column layout
-        tagrule = [
-          "id:1,layout_name:scroller,no_hide:1"
-          "id:2,layout_name:scroller,no_hide:1"
-          "id:3,layout_name:scroller,no_hide:1"
-          "id:4,layout_name:scroller,no_hide:1"
-          "id:5,layout_name:scroller,no_hide:1"
-          "id:6,layout_name:scroller,no_hide:1"
-          "id:7,layout_name:scroller,no_hide:1"
-          "id:8,layout_name:scroller,no_hide:1"
-          "id:9,layout_name:scroller,no_hide:1"
-        ];
+        # tagrule = [
+        #   "id:1,layout_name:scroller,no_hide:1"
+        #   "id:2,layout_name:scroller,no_hide:1"
+        #   "id:3,layout_name:scroller,no_hide:1"
+        #   "id:4,layout_name:scroller,no_hide:1"
+        #   "id:5,layout_name:scroller,no_hide:1"
+        #   "id:6,layout_name:scroller,no_hide:1"
+        #   "id:7,layout_name:scroller,no_hide:1"
+        #   "id:8,layout_name:scroller,no_hide:1"
+        #   "id:9,layout_name:scroller,no_hide:1"
+        # ];
 
         bind = [
           # Launchers

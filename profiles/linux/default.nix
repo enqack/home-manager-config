@@ -56,3 +56,4 @@
     zed-editor.enable = true;
   };
 }
+

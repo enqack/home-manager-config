@@ -92,7 +92,7 @@ in
           focus-ring = {
             enable = false;
             width = 1;
-            active.color = "#ff3700"; 
+            active.color = "#ff3700";
             #inactive.color = "#6943ff";
             #urgent.color = "\${config.lib.stylix.colors.base02}";
           };
@@ -356,22 +356,22 @@ in
       '';
     };
 
-    systemd.user.services.polkit-gnome-authentication-agent-1 = {
-      Unit = {
-        Description = "polkit-gnome-authentication-agent-1";
-        Wants = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-      };
-      Install = {
-        WantedBy = [ "graphical-session.target" ];
-      };
-      Service = {
-        Type = "simple";
-        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 10;
-      };
-    };
+    # systemd.user.services.polkit-gnome-authentication-agent-1 = {
+    #   Unit = {
+    #     Description = "polkit-gnome-authentication-agent-1";
+    #     Wants = [ "graphical-session.target" ];
+    #     After = [ "graphical-session.target" ];
+    #   };
+    #   Install = {
+    #     WantedBy = [ "graphical-session.target" ];
+    #   };
+    #   Service = {
+    #     Type = "simple";
+    #     ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+    #     Restart = "on-failure";
+    #     RestartSec = 1;
+    #     TimeoutStopSec = 10;
+    #   };
+    # };
   };
 }

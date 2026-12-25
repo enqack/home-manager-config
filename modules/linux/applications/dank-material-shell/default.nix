@@ -36,7 +36,7 @@ in
         searchHidden = true;
         radiusStrength = 16;
       };
-      
+
       systemd.enable = true;
     };
 
@@ -63,9 +63,19 @@ in
         blurBorderEnabled = true;
         blurBorderSeeded = false;
         blurBorderOpacity = 1;
-  
+
         radiusStrength = 16;
         popupTransparency = 0.7;
+
+        showSeconds = true;
+        workspaceColorMode = "primaryContainer";
+
+        dockConfigs = [
+          {
+            id = "dock";
+            enabled = false;
+          }
+        ];
 
         barConfigs = [
           {
@@ -142,7 +152,7 @@ in
             position = 1;
             screenPreferences = [
               {
-                name = "HDMI-A-2";
+                name = "DP-1";
               }
             ];
             showOnLastDisplay = false;
@@ -161,9 +171,8 @@ in
             ];
             rightWidgets = [
               {
-                id = "cpuUsage";
+                id = "sysmon";
                 enabled = true;
-                minimumWidth = true;
               }
             ];
             spacing = 10;
