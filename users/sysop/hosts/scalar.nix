@@ -75,12 +75,12 @@
     cpm-cmake
     pkg-config
     ninja
-    ## X11
-    xorg.libX11.dev
-    xorg.libXrandr
-    xorg.libXinerama
-    xorg.libXext
-    xorg.libXcursor
+    #x# X11
+    libx11.dev
+    libxrandr
+    libxinerama
+    libxext
+    libxcursor
     fontconfig
 
     webkitgtk_4_1
@@ -106,21 +106,20 @@
     hugo
     inkscape
     jetbrains-toolbox
-    jetbrains.clion
-    jetbrains.dataspell
-    jetbrains.datagrip
-    jetbrains.goland
-    jetbrains.pycharm
-    jetbrains.rider
-    jetbrains.rust-rover
-    jetbrains.webstorm
+    #jetbrains.clion
+    #jetbrains.dataspell
+    #jetbrains.datagrip
+    #jetbrains.goland
+    #jetbrains.pycharm
+    #jetbrains.rider
+    #jetbrains.rust-rover
+    #jetbrains.webstorm
     libgtop
     obsidian
-    youtube-music
+    pear-desktop
     streamdeck-ui
     rsstail
     russ
-    zscroll
     tytools
   ];
 
@@ -199,11 +198,11 @@
         position.x = 0;
         position.y = 0;
       };
-      "DP-5" = {
+      "eDP-1" = {
         mode = {
-          height = 1440;
-          width = 3440;
-          refresh = 120.0;
+          height = 2400;
+          width = 3840;
+          refresh = 60.0;
         };
         focus-at-startup = true;
         position.x = 0;

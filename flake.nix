@@ -2,14 +2,17 @@
   description = "Home Manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
+    determinate.inputs.nixpkgs.follows = "nixpkgs";
+    
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
     niri.url = "github:sodiboo/niri-flake";
@@ -18,17 +21,17 @@
     mangowm.url = "github:mangowm/mango";
     mangowm.inputs.nixpkgs.follows = "nixpkgs";
 
-    dms.url = "github:AvengeMedia/DankMaterialShell/stable";
-    dms.inputs.nixpkgs.follows = "nixpkgs";
+    dux-shell.url = "github:duxlabs-dev/dux-shell/stable";
+    dux-shell.inputs.nixpkgs.follows = "nixpkgs";
 
-    dms-plugin-registry.url = "github:AvengeMedia/dms-plugin-registry";
-    dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
+    dux-plugin-registry.url = "github:duxlabs-dev/dux-plugin-registry";
+    dux-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
 
-    dgop.url = "github:AvengeMedia/dgop";
-    dgop.inputs.nixpkgs.follows = "nixpkgs";
-
-    dsearch.url = "github:AvengeMedia/danksearch";
+    dsearch.url = "github:duxlabs-dev/dux-search";
     dsearch.inputs.nixpkgs.follows = "nixpkgs";
+
+    dfiles.url = "github:duxlabs-dev/dux-files";
+    dfiles.inputs.nixpkgs.follows = "nixpkgs";    
 
     awelauncher.url = "github:enqack/awelauncher";
     awelauncher.inputs.nixpkgs.follows = "nixpkgs";
@@ -54,10 +57,10 @@
       stylix,
       niri,
       mangowm,
-      dms,
-      dms-plugin-registry,
-      dgop,
+      dux-shell,
+      dux-plugin-registry,
       dsearch,
+      dfiles,
       awelauncher,
       claude-desktop,
       ...
@@ -69,9 +72,10 @@
         inherit
           niri
           mangowm
-          dms
-          dms-plugin-registry
+          dux-shell
+          dux-plugin-registry
           dsearch
+          dfiles
           stylix
           ;
       };

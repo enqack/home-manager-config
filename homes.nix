@@ -1,9 +1,10 @@
 {
   niri,
   mangowm,
-  dms,
-  dms-plugin-registry,
+  dux-shell,
+  dux-plugin-registry,
   dsearch,
+  dfiles,
   stylix,
   ...
 }:
@@ -34,10 +35,11 @@
       extraModules = [
         niri.homeModules.niri
         mangowm.hmModules.mango
-        dms.homeModules.dank-material-shell
-        dms-plugin-registry.nixosModules.default
-        dms.homeModules.niri
+        dux-shell.homeModules.dank-material-shell
+        dux-plugin-registry.nixosModules.default
+        dux-shell.homeModules.niri
         dsearch.homeModules.dsearch
+        dfiles.homeModules.dux-files
         niri.homeModules.stylix
         stylix.homeModules.stylix
       ];
@@ -52,10 +54,11 @@
       extraModules = [
         niri.homeModules.niri
         mangowm.hmModules.mango
-        dms.homeModules.dank-material-shell
-        dms-plugin-registry.nixosModules.default
-        dms.homeModules.niri
+        dux-shell.homeModules.dank-material-shell
+        dux-plugin-registry.nixosModules.default
+        dux-shell.homeModules.niri
         dsearch.homeModules.dsearch
+        dfiles.homeModules.dux-files
         niri.homeModules.stylix
         stylix.homeModules.stylix
       ];

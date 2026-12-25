@@ -17,32 +17,55 @@ in
 
   config = lib.mkIf (cfg.enable) {
     home.packages = with pkgs; [
+      adw-gtk3
+      dux-calendar
+      dux-gop
+      dux-search
+      qt6.qtbase
       qt6Packages.qt6ct
       matugen
       linux-wallpaperengine
     ];
 
+    programs.dux-files = {
+      enable = true;
+
+      settings = {
+        defaultView = "columns";
+        dateFormat = "iso";
+        searchHidden = true;
+        radiusStrength = 16;
+      };
+      
+      systemd.enable = true;
+    };
+
     programs.dank-material-shell = {
       enable = true;
       niri.includes.override = false;
-      dgop.package = inputs.dgop.packages.x86_64-linux.dgop;
+
+      clipboardSettings = {
+        clearAtStartup = true;
+      };
 
       settings = {
+        enableFprint = true;
         theme = "purple";
         matugenScheme = "scheme-monochrome";
         runUserMatugenTemplates = true;
         widgetColorMode = "colorful";
         useFahrenheit = true;
+
         dynamicTheming = true;
 
-        showWorkspaceIndex = true;
-        launcherLogoMode = "os";
-        launcherLogoCustomPath = "";
-        launcherLogoColorOverride = "surface";
-        launcherLogoColorInvertOnMode = false;
-        launcherLogoBrightness = 0.5;
-        launcherLogoContrast = 1;
-        launcherLogoSizeOffset = 0;
+        blurEnabled = true;
+        blurStrength = 32;
+        blurBorderEnabled = true;
+        blurBorderSeeded = false;
+        blurBorderOpacity = 1;
+  
+        radiusStrength = 16;
+        popupTransparency = 0.7;
 
         barConfigs = [
           {
@@ -54,14 +77,19 @@ in
               "all"
             ];
             showOnLastDisplay = true;
+            followInterfaceStyle = true;
             leftWidgets = [
               {
                 id = "launcherButton";
                 enabled = true;
+                launcherLogoMode = "os";
+                launcherColorMode = "colorful";
               }
               {
                 id = "workspaceSwitcher";
                 enabled = true;
+                showWorkspaceIndex = true;
+                showWorkspaceApps = true;
               }
               {
                 id = "focusedWindow";
@@ -100,7 +128,6 @@ in
             spacing = 10;
             innerPadding = 4;
             bottomGap = 0;
-            transparency = 0.7;
             widgetTransparency = 1;
             squareCorners = false;
             noBackground = false;
@@ -119,6 +146,7 @@ in
               }
             ];
             showOnLastDisplay = false;
+            followInterfaceStyle = true;
             leftWidgets = [
               {
                 id = "userathost";
@@ -141,7 +169,6 @@ in
             spacing = 10;
             innerPadding = 4;
             bottomGap = 0;
-            transparency = 0.7;
             widgetTransparency = 1;
             squareCorners = false;
             noBackground = false;
@@ -190,11 +217,6 @@ in
           enable = true;
         };
       };
-    };
-
-    programs.dsearch = {
-      enable = true;
-      config = { };
     };
 
   };

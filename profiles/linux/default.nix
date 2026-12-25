@@ -24,12 +24,14 @@
     userDirs = {
       enable = true;
       createDirectories = true;
+      setSessionVariables = false;
     };
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
-    package = lib.mkDefault pkgs.xorg.xcursorthemes;
+    package = lib.mkDefault pkgs.xcursor-themes;
     name = lib.mkDefault "redglass";
     size = lib.mkDefault 64;
   };
@@ -37,6 +39,7 @@
   home.packages = with pkgs; [
     adwaita-qt6
     adwsteamgtk
+    fluxer-bin
   ];
 
   gtk = {

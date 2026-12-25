@@ -15,7 +15,7 @@ let
   paseoCli = inputs.paseo.packages.${system}.default;
 
   # The GUI is Linux-only here and is additive: it does not replace the CLI.
-  paseoDesktop = lib.optional pkgs.stdenv.isLinux
+  paseoDesktop = lib.optional pkgs.stdenv.hostPlatform.isLinux
     inputs.paseo.packages.${system}.desktop;
 
   # MUST be the non-detaching invocation. Verify with `paseo daemon --help`.
@@ -275,7 +275,7 @@ in
       # If you ever want the UI to be able to change settings, this whole
       # block has to go; there is no half-measure.
       warnings = lib.optional
-        (usesOpenAiSpeech && pkgs.stdenv.isLinux && cfg.environmentFile == null) ''
+        (usesOpenAiSpeech && pkgs.stdenv.hostPlatform.isLinux && cfg.environmentFile == null) ''
           modules.applications.paseo: an OpenAI speech provider is selected but
           environmentFile is unset. The daemon runs with a pinned Environment
           and so cannot see OPENAI_STT_API_KEY / OPENAI_TTS_API_KEY from your
@@ -311,7 +311,7 @@ in
       });
     }
 
-    (lib.mkIf pkgs.stdenv.isLinux {
+    (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       systemd.user.startServices = "sd-switch";
 
       systemd.user.services.paseo = {

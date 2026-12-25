@@ -65,11 +65,11 @@
     pkg-config
     ninja
     ## X11
-    xorg.libX11.dev
-    xorg.libXrandr
-    xorg.libXinerama
-    xorg.libXext
-    xorg.libXcursor
+    libx11.dev
+    libxrandr
+    libxinerama
+    libxext
+    libxcursor
     fontconfig
 
     webkitgtk_4_1
@@ -99,7 +99,7 @@
 
     libgtop
     obsidian
-    youtube-music
+    pear-desktop
     streamdeck-ui
     rsstail
     russ

@@ -49,7 +49,7 @@ in
     jetbrains.pycharm
     libgtop
     obsidian
-    youtube-music
+    pear-desktop
     rsstail
     russ
     tytools

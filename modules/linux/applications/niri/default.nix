@@ -19,6 +19,18 @@ in
       default = { };
       description = "Niri outputs setting.";
     };
+
+    default-column-width.proportion = lib.mkOption {
+      type = lib.types.number;
+      default = 0.5;
+      description = "The width of the column as a proportion of the screen's width.";
+    };
+
+    input.left-handed = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Whether to accomodate left-handed usage for this device.";
+    };
   };
 
   config = lib.mkIf (cfg.enable) {
@@ -42,8 +54,8 @@ in
           XDG_SESSION_DESKTOP = "niri";
           XDG_SESSION_TYPE = "wayland";
           QT_QPA_PLATFORM = "wayland";
-          QT_QPA_PLATFORMTHEME = "gtk3";
-          QT_QPA_PLATFORMTHEME_QT6 = "gtk3";
+          QT_QPA_PLATFORMTHEME = "qt6ct";
+          QT_QPA_PLATFORMTHEME_QT6 = "qt6ct";
           QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
         };
         debug = {
@@ -56,13 +68,13 @@ in
               "--daemon"
             ];
           }
-          {
-            command = [
-              "sh"
-              "-c"
-              "conky -q -c $HOME/.config/conky/conkyrc"
-            ];
-          }
+          #{
+          #  command = [
+          #    "sh"
+          #    "-c"
+          #    "conky -q -c $HOME/.config/conky/conkyrc"
+          #  ];
+          #}
         ];
         overview = {
           backdrop-color = "transparent";
@@ -111,7 +123,7 @@ in
           background-color = "transparent";
           always-center-single-column = true;
           center-focused-column = "on-overflow";
-          default-column-width.proportion = 0.5;
+          default-column-width.proportion = cfg.default-column-width.proportion;
         };
         prefer-no-csd = true;
         cursor.theme = "redglass";
@@ -119,6 +131,24 @@ in
         input = {
           # Prevents Niri from intercepting the hardware power button
           power-key-handling.enable = false;
+          mouse = {
+            natural-scroll = false;
+            left-handed = cfg.input.left-handed;
+          };
+          trackball = {
+            natural-scroll = false;
+            left-handed = cfg.input.left-handed;
+          };
+          trackpoint = {
+            natural-scroll = false;
+            left-handed = cfg.input.left-handed;
+          };
+          touchpad = {
+            tap = false;
+            dwt = true;
+            natural-scroll = false;
+            left-handed = cfg.input.left-handed;
+          };
         };
         outputs = cfg.outputs;
         layer-rules = [
